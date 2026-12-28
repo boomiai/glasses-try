@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glasses Try — try frames on your photo before you buy</title>
+  <meta name="description" content="A Chrome extension and web demo that put a glasses photo on your own photo with Pollinations image editing, so you can see the frames before you buy.">
+  <meta name="theme-color" content="#f6efe4">
+  <link rel="icon" href="extension/icons/icon48.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="extension/icons/icon48.png" alt="" width="36" height="36">
+      <span><b>Glasses Try</b><small>Try frames on your photo before you buy</small></span>
+    </a>
+    <div class="top-actions">
+      <div class="connect-slot">
+        <polli-connect budget="1" expiry="1" models="image" permissions="usage"></polli-connect>
+        <a class="btn primary" id="fallbackConnect" hidden href="#">Connect with Pollinations</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="alert" hidden>
+    <div><strong id="bannerTitle"></strong> <span id="bannerMsg"></span></div>
+    <button type="button" id="bannerRetry">Retry</button>
+  </div>
+
+  <main>
+    <section class="intro">
+      <h1>See the frames on your own face</h1>
+      <p>Glasses Try is a Manifest V3 extension for Chrome, Edge and Brave. Right-click a glasses photo on a shop page and choose <b>Try these frames with Glasses Try</b>. The fitting mirror opens with that photo, you add a photo of yourself, and Pollinations image editing shows the frames on you.</p>
+      <p>This page is also a live demo of the same try-on, so you can try it without installing the extension.</p>
+    </section>
+
+    <section class="demo" id="demo">
+      <h2>Live demo</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Your photo</h3>
+          <input id="faceFile" type="file" accept="image/*" aria-label="Your photo">
+          <img id="facePreview" alt="Your photo" hidden>
+        </div>
+        <div class="card">
+          <h3>Frames</h3>
+          <input id="frameFile" type="file" accept="image/*" aria-label="Glasses photo">
+          <img id="framePreview" alt="Frames" hidden>
+          <label>Note <input id="noteInput" maxlength="160" placeholder="round tortoiseshell, sunglasses…"></label>
+        </div>
+        <div class="card">
+          <h3>On you</h3>
+          <img id="resultPreview" alt="Try-on preview" hidden>
+          <p class="hint" id="resultHint">The preview appears here. It is a visualisation, not a fit guarantee.</p>
+          <div class="row">
+            <button class="primary" id="tryBtn" type="button">Try these frames</button>
+            <button id="againBtn" type="button" hidden>Another take</button>
+            <a id="saveBtn" hidden download="glasses-try.png">Save image</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <h2>Install the extension</h2>
+      <ol>
+        <li>Download <a href="glasses-try-extension.zip">glasses-try-extension.zip</a> and unzip it. The folder contains <code>manifest.json</code>.</li>
+        <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+        <li>Click <b>Load unpacked</b> and choose the unzipped folder. You can also load the repo's <code>extension/</code> folder directly.</li>
+        <li>On a shop page, right-click a glasses photo and choose <b>Try these frames with Glasses Try</b>.</li>
+        <li>In the fitting mirror, connect with Pollinations. The extension uses the device flow: it shows a short code, you approve it on Pollinations, and the scoped key stays in session storage. There is no API-key paste field.</li>
+      </ol>
+      <p>The default model is <code>black-forest-labs/flux.2-klein-4b</code>, which is not paid-only, so quest credit works. The preview is a visualisation, not a sizing or fit guarantee.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Built for Pollinations quest #23943. Photos go only to Pollinations for the preview.</span>
+    <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="22"></a>
+  </footer>
+</body>
+</html>
