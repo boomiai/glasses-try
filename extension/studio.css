@@ -1,0 +1,24 @@
+:root { --ink:#3a2a22; --muted:#7a6558; --paper:#f6efe4; --card:#fffaf3; --line:#e4d3bf; --brown:#8a4b2f; --lens:#2f6f6a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); }
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fffaf3; }
+h1 { margin: 0; font-size: 28px; }
+.top p { margin: 2px 0 0; color: var(--muted); }
+.auth { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button, .auth a, #saveBtn { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 7px 10px; text-decoration: none; }
+.primary, .auth .primary { background: var(--brown); color: #fff; border-color: var(--brown); }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 12px; padding: 14px 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-height: 360px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.drop { display: block; border: 1px dashed #cbb59a; border-radius: 10px; padding: 10px; color: var(--muted); }
+.drop input { display: block; margin-top: 6px; width: 100%; }
+img { display: block; width: 100%; max-height: 280px; object-fit: contain; margin-top: 8px; background: #f3eadc; border-radius: 8px; }
+.note { display: block; margin-top: 8px; font-size: 14px; }
+.note input { width: 100%; margin-top: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.hint { color: var(--muted); }
+.banner { margin: 10px 18px 0; padding: 8px 10px; background: #fff1ea; border: 1px solid #e7c0b2; border-radius: 10px; display: flex; justify-content: space-between; gap: 8px; }
+.banner[hidden] { display: none; }
+.code { font-size: 22px; letter-spacing: .08em; font-weight: 700; }
+footer { padding: 4px 18px 14px; color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .top { flex-direction: column; align-items: flex-start; } }

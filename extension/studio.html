@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glasses Try — fitting mirror</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Glasses Try</h1>
+      <p>See frames on your own photo before you buy.</p>
+    </div>
+    <div class="auth" id="authBox"></div>
+  </header>
+  <div class="banner" id="banner" role="alert" hidden>
+    <div><strong id="bannerTitle"></strong> <span id="bannerMsg"></span></div>
+    <button type="button" id="bannerRetry">Retry</button>
+  </div>
+  <main class="grid">
+    <section class="card">
+      <h2>Your photo</h2>
+      <label class="drop">Choose a front-facing photo<input id="faceFile" type="file" accept="image/*"></label>
+      <img id="facePreview" alt="Your photo" hidden>
+    </section>
+    <section class="card">
+      <h2>Frames</h2>
+      <label class="drop">Choose a glasses photo<input id="frameFile" type="file" accept="image/*"></label>
+      <img id="framePreview" alt="Frames" hidden>
+      <label class="note">Note <input id="noteInput" maxlength="160" placeholder="round tortoiseshell, sunglasses…"></label>
+    </section>
+    <section class="card result">
+      <h2>On you</h2>
+      <img id="resultPreview" alt="Try-on preview" hidden>
+      <p class="hint" id="resultHint">The preview appears here. It is a visualisation, not a fit guarantee.</p>
+      <div class="row">
+        <button class="primary" id="tryBtn" type="button">Try these frames</button>
+        <button id="againBtn" type="button" hidden>Another take</button>
+        <a id="saveBtn" hidden download="glasses-try.png">Save image</a>
+      </div>
+    </section>
+  </main>
+  <footer>Photos are sent only to Pollinations for this preview. Sign-in uses the device flow Pollinations documents for extensions. No API key is pasted.</footer>
+</body>
+</html>

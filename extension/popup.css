@@ -1,0 +1,4 @@
+body { margin: 0; width: 260px; padding: 12px; font: 14px/1.4 Georgia, serif; color: #3a2a22; background: #f7f1e6; }
+h1 { margin: 0 0 6px; font-size: 20px; }
+p { margin: 0 0 10px; }
+button { border: 0; background: #8a4b2f; color: #fff; border-radius: 8px; padding: 7px 10px; font: inherit; cursor: pointer; }
